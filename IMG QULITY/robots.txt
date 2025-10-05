@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://studycare-imagemanager.com/sitemap.xml
+
+# Crawl-delay for all bots
+Crawl-delay: 1
+
+# Specific instructions for search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Block access to sensitive files
+Disallow: /script.js
+Disallow: /styles.css
+Disallow: /*.json

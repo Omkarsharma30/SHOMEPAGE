@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Create Professional Resume</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Resume Builder</h1>
+            <p class="subtitle">Create your professional resume in minutes</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Form Section -->
+            <div class="form-section">
+                <h2>Fill Your Details</h2>
+                
+                <!-- Personal Information -->
+                <div class="form-group">
+                    <h3>Personal Information</h3>
+                    <input type="text" id="fullName" placeholder="Full Name" class="form-input">
+                    <input type="text" id="profession" placeholder="Profession/Job Title" class="form-input">
+                    <input type="text" id="address1" placeholder="Address Line 1" class="form-input">
+                    <input type="text" id="address2" placeholder="Address Line 2" class="form-input">
+                    <input type="text" id="city" placeholder="City - Pincode" class="form-input">
+                    <input type="tel" id="mobile" placeholder="Mobile Number" class="form-input">
+                    <input type="email" id="email" placeholder="Email Address" class="form-input">
+                </div>
+
+                <!-- Career Objective -->
+                <div class="form-group">
+                    <h3>Career Objective</h3>
+                    <select id="objectiveTemplate" class="form-input" onchange="loadObjectiveTemplate()">
+                        <option value="">-- Select a template or write your own --</option>
+                        <optgroup label="General">
+                            <option value="obj1">Entry Level - General</option>
+                            <option value="obj2">Experienced Professional</option>
+                        </optgroup>
+                        <optgroup label="IT & Technology">
+                            <option value="obj3">Web Developer</option>
+                            <option value="obj4">Software Engineer</option>
+                            <option value="obj5">IT Support</option>
+                        </optgroup>
+                        <optgroup label="Business & Marketing">
+                            <option value="obj6">Business Professional</option>
+                            <option value="obj7">Marketing Professional</option>
+                            <option value="obj8">Sales Executive</option>
+                        </optgroup>
+                        <optgroup label="Skilled Trades">
+                            <option value="obj9">Electrician</option>
+                            <option value="obj10">Plumber</option>
+                            <option value="obj11">Welder</option>
+                            <option value="obj12">Carpenter</option>
+                            <option value="obj13">Mechanic</option>
+                            <option value="obj14">Technician</option>
+                        </optgroup>
+                        <optgroup label="Service Industry">
+                            <option value="obj15">Driver</option>
+                            <option value="obj16">Security Guard</option>
+                            <option value="obj17">Housekeeping</option>
+                            <option value="obj18">Cook/Chef</option>
+                            <option value="obj19">Waiter/Server</option>
+                        </optgroup>
+                        <optgroup label="Construction & Labor">
+                            <option value="obj20">Construction Worker</option>
+                            <option value="obj21">Mason</option>
+                            <option value="obj22">Painter</option>
+                            <option value="obj23">Helper/Assistant</option>
+                        </optgroup>
+                        <optgroup label="Healthcare">
+                            <option value="obj24">Nurse</option>
+                            <option value="obj25">Healthcare Assistant</option>
+                        </optgroup>
+                        <optgroup label="Education">
+                            <option value="obj26">Teacher</option>
+                            <option value="obj27">Tutor</option>
+                        </optgroup>
+                        <optgroup label="Office & Admin">
+                            <option value="obj28">Office Assistant</option>
+                            <option value="obj29">Data Entry Operator</option>
+                            <option value="obj30">Receptionist</option>
+                        </optgroup>
+                        <option value="custom">✍️ Custom (Write Your Own)</option>
+                    </select>
+                    <textarea id="objective" placeholder="Enter your career objective..." class="form-textarea"></textarea>
+                </div>
+
+                <!-- Academic Qualifications -->
+                <div class="form-group">
+                    <h3>Academic Qualification</h3>
+                    <div id="qualifications-container">
+                        <div class="qualification-item">
+                            <input type="text" placeholder="Qualification (e.g., 10th, 12th, B.Tech)" class="qual-name">
+                            <input type="text" placeholder="University/Board" class="qual-university">
+                            <input type="text" placeholder="Year" class="qual-year">
+                            <input type="text" placeholder="Percentage/CGPA" class="qual-percentage">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addQualification()">+ Add Qualification</button>
+                </div>
+
+                <!-- Other Qualifications/Skills -->
+                <div class="form-group">
+                    <h3>Other Qualifications/Skills</h3>
+                    <div id="skills-container">
+                        <input type="text" placeholder="Skill (e.g., HTML, CSS, JavaScript)" class="skill-input">
+                    </div>
+                    <button type="button" class="btn-add" onclick="addSkill()">+ Add Skill</button>
+                </div>
+
+                <!-- Work Experience -->
+                <div class="form-group">
+                    <h3>Work Experience</h3>
+                    <div id="experience-container">
+                        <div class="experience-item">
+                            <input type="text" placeholder="Duration (e.g., 2 years)" class="exp-duration">
+                            <input type="text" placeholder="Company Name" class="exp-company">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addExperience()">+ Add Experience</button>
+                </div>
+
+                <!-- Personal Information Details -->
+                <div class="form-group">
+                    <h3>Personal Information</h3>
+                    <input type="text" id="fatherName" placeholder="Father's Name" class="form-input">
+                    <input type="date" id="dob" placeholder="Date of Birth" class="form-input">
+                    <input type="text" id="language" placeholder="Languages Known (e.g., Hindi & English)" class="form-input">
+                    <select id="gender" class="form-input">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <input type="text" id="nationality" placeholder="Nationality" class="form-input">
+                    <select id="maritalStatus" class="form-input">
+                        <option value="">Marital Status</option>
+                        <option value="Unmarried">Unmarried</option>
+                        <option value="Married">Married</option>
+                    </select>
+                </div>
+
+                <!-- Declaration -->
+                <div class="form-group">
+                    <h3>Declaration</h3>
+                    <textarea id="declaration" placeholder="Enter declaration text..." class="form-textarea">I hereby declared that the above information given by me is true to best of my Knowledge.</textarea>
+                    <input type="text" id="place" placeholder="Place" class="form-input">
+                </div>
+
+                <!-- Advanced Options -->
+                <div class="form-group">
+                    <h3>💾 Advanced Options</h3>
+                    <div class="advanced-buttons">
+                        <button type="button" class="btn-save" onclick="saveResume()" title="Save to browser">
+                            💾 Save Resume
+                        </button>
+                        <button type="button" class="btn-load" onclick="loadResume()" title="Load from browser">
+                            📂 Load Resume
+                        </button>
+                        <button type="button" class="btn-export" onclick="exportJSON()" title="Download as JSON file">
+                            📥 Export JSON
+                        </button>
+                        <label class="btn-import" title="Import from JSON file">
+                            📤 Import JSON
+                            <input type="file" id="jsonFileInput" accept=".json" onchange="importJSON(event)" style="display: none;">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn-preview" onclick="updatePreview()">Update Preview</button>
+                    <button type="button" class="btn-clear" onclick="clearForm()">Clear Form</button>
+                </div>
+            </div>
+
+            <!-- Resume Preview Section -->
+            <div class="preview-section">
+                <div class="preview-header">
+                    <h2>Resume Preview</h2>
+                    <div class="preview-actions">
+                        <button type="button" class="btn-download" onclick="downloadPDF()">📄 Download PDF</button>
+                        <button type="button" class="btn-print" onclick="printResumeDirect()">🖨️ Print</button>
+                    </div>
+                </div>
+                
+                <div id="resume-preview" class="resume-container">
+                    <div class="resume-content">
+                        <h1 class="resume-title">RESUME</h1>
+                        
+                        <!-- Personal Info -->
+                        <div class="resume-section" id="preview-personal">
+                            <h2 id="preview-name">Your Name</h2>
+                            <p id="preview-profession">Profession</p>
+                            <p id="preview-address"></p>
+                            <p id="preview-contact"></p>
+                        </div>
+
+                        <!-- Career Objective -->
+                        <div class="resume-section" id="preview-objective-section" style="display:none;">
+                            <h3 class="section-title">CAREER OBJECTIVE</h3>
+                            <p id="preview-objective"></p>
+                        </div>
+
+                        <!-- Academic Qualification -->
+                        <div class="resume-section" id="preview-qualification-section" style="display:none;">
+                            <h3 class="section-title">ACADEMIC QUALIFICATION</h3>
+                            <table class="qualification-table" id="preview-qualifications">
+                                <thead>
+                                    <tr>
+                                        <th>S.No.</th>
+                                        <th>Qualification</th>
+                                        <th>University / Board</th>
+                                        <th>Year</th>
+                                        <th>Per %</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+                        <!-- Other Qualifications -->
+                        <div class="resume-section" id="preview-skills-section" style="display:none;">
+                            <h3 class="section-title">OTHER QUALIFICATION</h3>
+                            <ul id="preview-skills"></ul>
+                        </div>
+
+                        <!-- Work Experience -->
+                        <div class="resume-section" id="preview-experience-section" style="display:none;">
+                            <h3 class="section-title">WORK EXPERIENCE</h3>
+                            <ul id="preview-experience"></ul>
+                        </div>
+
+                        <!-- Personal Information -->
+                        <div class="resume-section" id="preview-personal-info-section" style="display:none;">
+                            <h3 class="section-title">PERSONAL INFORMATION</h3>
+                            <div class="info-grid" id="preview-personal-info"></div>
+                        </div>
+
+                        <!-- Declaration -->
+                        <div class="resume-section" id="preview-declaration-section" style="display:none;">
+                            <h3 class="section-title">DECLARATION</h3>
+                            <p id="preview-declaration-text"></p>
+                            <div class="signature-section">
+                                <div>
+                                    <strong>Date :</strong><br>
+                                    <strong>Place : <span id="preview-place"></span></strong>
+                                </div>
+                                <div>
+                                    <strong>(<span id="preview-signature"></span>)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

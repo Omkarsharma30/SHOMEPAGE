@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Image Converter - STUDY CARE & COMPUTER CLASSES | Convert PDF to JPG, PNG, WebP</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Free online PDF to image converter by STUDY CARE & COMPUTER CLASSES. Convert PDF files to high-quality JPG, PNG, or WebP images. Batch processing, no registration required, 100% secure.">
+    <meta name="keywords" content="PDF converter, PDF to image, PDF to JPG, PDF to PNG, PDF to WebP, online converter, batch conversion, free PDF tools, STUDY CARE COMPUTER CLASSES">
+    <meta name="author" content="STUDY CARE & COMPUTERCLASSES">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="PDF to Image Converter - STUDY CARE & COMPUTER CLASSES">
+    <meta property="og:description" content="Convert PDF files to high-quality images online. Free, secure, and fast PDF to JPG/PNG/WebP converter.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="#">
+    <meta property="og:image" content="#">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PDF to Image Converter - STUDY CARE & COMPUTER CLASSES">
+    <meta name="twitter:description" content="Convert PDF files to high-quality images online. Free, secure, and fast.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="#">
+    
+    <!-- Preload important resources -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "PDF to Image Converter",
+      "description": "Free online PDF to image converter that converts PDF files to JPG, PNG, or WebP format",
+      "applicationCategory": "Utility",
+      "operatingSystem": "Any",
+      "author": {
+        "@type": "Organization",
+        "name": "STUDY CARE & COMPUTER CLASSES"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="../index.html" class="back-home-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Home</span>
+            </a>
+            <div class="nav-title">
+                <span>STUDY CARE & COMPUTER CLASSES</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <div class="brand-label">
+                <span class="brand-text">STUDY CARE & COMPUTER CLASSES</span>
+            </div>
+            <h1>PDF to Image Converter</h1>
+            <p>Upload your PDF file and convert all pages to high-quality JPG, PNG, or WebP images</p>
+            <div class="features-highlight">
+                <span>✨ Free & Secure</span>
+                <span>🚀 Fast Conversion</span>
+                <span>📦 Batch Processing</span>
+                <span>💾 No Registration</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <h3>Drop your PDF files here or click to browse</h3>
+                    <p>Supports multiple PDF files up to 50MB each</p>
+                    <input type="file" id="pdfInput" accept=".pdf" multiple hidden>
+                    <button class="browse-btn" id="browseBtn">Browse Files</button>
+                </div>
+                
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-details">
+                        <span class="file-name" id="fileName"></span>
+                        <span class="file-size" id="fileSize"></span>
+                    </div>
+                    <button class="remove-btn" id="removeBtn">×</button>
+                </div>
+
+                <div class="multiple-files-section" id="multipleFilesSection" style="display: none;">
+                    <div class="files-header">
+                        <h4>📚 Selected PDF Files (<span id="fileCount">0</span>)</h4>
+                        <button class="clear-all-btn" id="clearAllBtn">Clear All</button>
+                    </div>
+                    <div class="files-list" id="filesList">
+                        <!-- Multiple files will be displayed here -->
+                    </div>
+                    <div class="batch-summary" id="batchSummary">
+                        <div class="summary-stats">
+                            <span id="totalPages">Total Pages: 0</span>
+                            <span id="totalSize">Total Size: 0 MB</span>
+                            <span id="estimatedImages">Estimated Images: 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversion Controls -->
+            <div class="controls-section" id="controlsSection" style="display: none;">
+                <div class="pdf-preview" id="pdfPreview" style="display: none;">
+                    <h4>📋 PDF Information</h4>
+                    <div class="pdf-info">
+                        <span id="pdfPages">Pages: -</span>
+                        <span id="pdfSize">Size: -</span>
+                        <span id="pdfName">Name: -</span>
+                    </div>
+                </div>
+
+                <div class="options-grid">
+                    <div class="option-group">
+                        <label for="imageFormat">🎨 Image Format</label>
+                        <select id="imageFormat">
+                            <option value="png">PNG (High Quality, Transparent)</option>
+                            <option value="jpeg">JPEG (Smaller Size, Fast)</option>
+                            <option value="webp">WebP (Modern, Efficient)</option>
+                        </select>
+                        <small>PNG for documents with text, JPEG for photos</small>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="imageQuality">⚡ Quality/DPI</label>
+                        <select id="imageQuality">
+                            <option value="1">Low (72 DPI) - Fast</option>
+                            <option value="1.5">Medium (108 DPI) - Balanced</option>
+                            <option value="2" selected>High (144 DPI) - Recommended</option>
+                            <option value="2.5">Very High (180 DPI) - Detailed</option>
+                            <option value="3">Ultra (216 DPI) - Maximum</option>
+                        </select>
+                        <small>Higher DPI = better quality but larger files</small>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="pageRange">📄 Page Range</label>
+                        <select id="pageRange">
+                            <option value="all">All Pages</option>
+                            <option value="first">First Page Only</option>
+                            <option value="last">Last Page Only</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                        <small>Select which pages to convert</small>
+                    </div>
+
+                    <div class="option-group" id="customRangeGroup" style="display: none;">
+                        <label for="customPages">📝 Custom Pages</label>
+                        <input type="text" id="customPages" placeholder="e.g., 1-3, 5, 7-10" />
+                        <small>Format: 1-3, 5, 7-10 (comma-separated)</small>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="compressionLevel">🗜️ Compression</label>
+                        <select id="compressionLevel">
+                            <option value="auto" selected>Auto (Smart Optimization)</option>
+                            <option value="none">No Compression (100% Quality)</option>
+                            <option value="low">Low Compression (95% Quality)</option>
+                            <option value="medium">Medium Compression (85% Quality)</option>
+                            <option value="high">High Compression (75% Quality)</option>
+                            <option value="maximum">Maximum Compression (60% Quality)</option>
+                        </select>
+                        <small>Auto mode selects optimal compression based on content</small>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="outputSize">📐 Output Size</label>
+                        <select id="outputSize">
+                            <option value="original" selected>Original Size</option>
+                            <option value="1024">Max Width: 1024px</option>
+                            <option value="1920">Max Width: 1920px</option>
+                            <option value="2560">Max Width: 2560px</option>
+                        </select>
+                        <small>Resize images to specific dimensions</small>
+                    </div>
+                </div>
+
+                <div class="conversion-actions">
+                    <button class="convert-btn" id="convertBtn">
+                        <span class="btn-icon">🚀</span>
+                        <span class="btn-text">Start Conversion</span>
+                    </button>
+                    <button class="cancel-btn" id="cancelBtn" style="display: none;">
+                        <span class="btn-icon">⏹️</span>
+                        <span class="btn-text">Cancel</span>
+                    </button>
+                    <div class="estimated-time" id="estimatedTime" style="display: none;">
+                        <span>⏱️ Estimated time: <span id="timeEstimate">-</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-header">
+                    <h3>🔄 Converting PDF to Images</h3>
+                    <div class="progress-stats">
+                        <span id="currentPage">0</span> / <span id="totalPages">0</span> pages
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                        <div class="progress-glow"></div>
+                    </div>
+                    <div class="progress-percentage" id="progressPercentage">0%</div>
+                </div>
+                
+                <div class="progress-details">
+                    <div class="progress-text" id="progressText">Initializing...</div>
+                    <div class="progress-time">
+                        <span>⏱️ Elapsed: <span id="elapsedTime">0s</span></span>
+                        <span>⏳ Remaining: <span id="remainingTime">-</span></span>
+                        <span>⚡ Speed: <span id="processingSpeed">-</span></span>
+                    </div>
+                </div>
+
+                <div class="current-page-preview" id="currentPagePreview" style="display: none;">
+                    <div class="preview-label">Currently processing:</div>
+                    <canvas id="previewCanvas" width="200" height="250"></canvas>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h3>Conversion Complete!</h3>
+                    <div class="download-all">
+                        <button class="download-zip-btn" id="downloadZipBtn">📦 Download All as ZIP</button>
+                    </div>
+                </div>
+                
+                <div class="images-grid" id="imagesGrid">
+                    <!-- Generated images will appear here -->
+                </div>
+
+                <button class="new-conversion-btn" id="newConversionBtn">Convert Another PDF</button>
+            </div>
+        </main>
+
+        <!-- Minimal Liquid Glass Footer -->
+        <footer class="glass-footer">
+            <div class="glass-container">
+                <div class="glass-content">
+                    <div class="brand-minimal">
+                        <span class="brand-icon">🎓</span>
+                        <span class="brand-name">STUDY CARE & COMPUTERCLASSES</span>
+                    </div>
+                    <div class="footer-divider"></div>
+                    <div class="footer-links">
+                        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                        <span class="footer-separator">•</span>
+                        <a href="terms.html" class="footer-link">Terms of Service</a>
+                    </div>
+                    <p class="footer-text">© 2025 • Secure PDF Processing • No Data Stored</p>
+                </div>
+                <div class="liquid-animation"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

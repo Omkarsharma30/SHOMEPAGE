@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "timestamp": "2025-10-04T10:30:00.000Z",
+  "personalInfo": {
+    "fullName": "Omkar Kumar",
+    "profession": "Web Developer",
+    "address1": "Maranpur",
+    "address2": "Nawada",
+    "city": "Barauli - 84105",
+    "mobile": "9341890656",
+    "email": "babu0909ppp@gmail.com"
+  },
+  "objective": "To secure a challenging position as a Web Developer where I can effectively contribute my skills in web design, development, and maintenance. Seeking opportunities to build innovative web solutions and enhance user experience while continuously learning new technologies.",
+  "qualifications": [
+    {
+      "name": "10th",
+      "university": "BSEB",
+      "year": "2021",
+      "percentage": "70"
+    },
+    {
+      "name": "12th",
+      "university": "BSEB",
+      "year": "2023",
+      "percentage": "75"
+    },
+    {
+      "name": "B.Tech",
+      "university": "XYZ University",
+      "year": "2027",
+      "percentage": "80"
+    }
+  ],
+  "skills": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Node.js"
+  ],
+  "experience": [
+    {
+      "duration": "2 years",
+      "company": "ABC Tech Company"
+    },
+    {
+      "duration": "1 year",
+      "company": "XYZ Solutions"
+    }
+  ],
+  "personalDetails": {
+    "fatherName": "Satyendra Sharma",
+    "dob": "2006-05-29",
+    "language": "Hindi & English",
+    "gender": "Male",
+    "nationality": "Indian",
+    "maritalStatus": "Unmarried"
+  },
+  "declaration": {
+    "text": "I hereby declared that the above information given by me is true to best of my Knowledge.",
+    "place": "Barauli"
+  }
+}

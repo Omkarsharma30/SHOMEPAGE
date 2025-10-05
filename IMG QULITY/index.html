@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Image Quality Manager - Free Online Image Compressor & Optimizer | STUDY CARE & COMPUTER CLASSES</title>
+    <meta name="description" content="Free online image compressor and optimizer by STUDY CARE & COMPUTER CLASSES. Compress JPG, PNG, WebP images up to 90% smaller while maintaining quality. Batch processing up to 100 images with smart presets.">
+    <meta name="keywords" content="image compressor, image optimizer, photo compression, reduce image size, batch image processing, JPG compressor, PNG optimizer, WebP converter, free image tools, online photo editor">
+    <meta name="author" content="STUDY CARE & COMPUTER CLASSES">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Image Quality Manager - Compress & Optimize Images Online">
+    <meta property="og:description" content="Professional image compression tool by STUDY CARE & COMPUTER CLASSES. Reduce image file sizes by up to 90% while maintaining quality. Support for JPG, PNG, WebP formats.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/667eea/ffffff?text=Image+Quality+Manager">
+    <meta property="og:url" content="https://studycare-imagemanager.com">
+    <meta property="og:site_name" content="STUDY CARE & COMPUTER CLASSES">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Image Quality Manager - Compress Images Online">
+    <meta name="twitter:description" content="Professional image compression by STUDY CARE & COMPUTER CLASSES. Batch process up to 100 images with smart optimization.">
+    <meta name="twitter:image" content="https://via.placeholder.com/1200x630/667eea/ffffff?text=Image+Quality+Manager">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://studycare-imagemanager.com">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📸%3C/text%3E%3C/svg%3E">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Image Quality Manager",
+        "description": "Free online image compressor and optimizer tool",
+        "url": "https://studycare-imagemanager.com",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "creator": {
+            "@type": "Organization",
+            "name": "STUDY CARE & COMPUTER CLASSES",
+            "url": "https://studycare-imagemanager.com"
+        },
+        "featureList": [
+            "Batch image compression",
+            "Multiple format support (JPG, PNG, WebP, GIF)",
+            "Quality adjustment (10-100%)",
+            "Smart presets for web, social media, email",
+            "Resize and format conversion",
+            "ZIP download of processed images",
+            "Privacy-focused (client-side processing)"
+        ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="../index.html" class="back-home-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Home</span>
+            </a>
+            <div class="nav-title">
+                <span>STUDY CARE & COMPUTER CLASSES</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="brand-info">
+                <div class="brand-label">
+                    <span class="brand-text">STUDY CARE & COMPUTER CLASSES</span>
+                    <span class="brand-tagline">Professional Digital Solutions</span>
+                </div>
+            </div>
+            <div class="logo">
+                <i class="fas fa-images"></i>
+                <h1>Image Quality Manager</h1>
+            </div>
+            <p class="subtitle">Professional image compression and optimization tool for web, social media, and print</p>
+            <div class="header-badges">
+                <span class="badge">🚀 Fast Processing</span>
+                <span class="badge">🔒 Privacy First</span>
+                <span class="badge">💯 Free Forever</span>
+            </div>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon-container">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <div class="upload-pulse"></div>
+                        </div>
+                        <h2>Drop your images here</h2>
+                        <p class="upload-subtitle">or <span class="browse-link" id="browseLink">browse files</span> from your device</p>
+                        
+                        <div class="upload-features">
+                            <div class="feature-item">
+                                <i class="fas fa-images"></i>
+                                <span>Up to 100 images</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-file-image"></i>
+                                <span>JPG, PNG, WebP, GIF</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-weight-hanging"></i>
+                                <span>Max 50MB per file</span>
+                            </div>
+                        </div>
+
+                        <div class="upload-actions">
+                            <button class="btn btn-primary btn-upload" id="uploadBtn">
+                                <i class="fas fa-folder-open"></i>
+                                Choose Files
+                            </button>
+                            <div class="upload-divider">
+                                <span>OR</span>
+                            </div>
+                            <div class="paste-area" id="pasteArea">
+                                <i class="fas fa-clipboard"></i>
+                                <span>Paste images from clipboard</span>
+                                <small>Press Ctrl+V to paste</small>
+                            </div>
+                        </div>
+
+                        <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                    </div>
+
+                    <!-- Upload Progress Indicator -->
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-header">
+                            <i class="fas fa-upload"></i>
+                            <span>Uploading Images...</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="uploadProgressFill"></div>
+                            </div>
+                            <span class="progress-text" id="uploadProgressText">0%</span>
+                        </div>
+                        <div class="upload-details" id="uploadDetails">
+                            Processing <span id="currentUploadFile">image</span>...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Tips -->
+                <div class="upload-tips">
+                    <div class="tips-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4>Quick Tips</h4>
+                    </div>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <i class="fas fa-mouse"></i>
+                            <span>Drag & drop multiple files at once</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-keyboard"></i>
+                            <span>Use Ctrl+A to select all files in folder</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-magic"></i>
+                            <span>Get automatic optimization suggestions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section" id="controlsSection" style="display: none;">
+            <div class="controls-header">
+                <h3><i class="fas fa-sliders-h"></i> Quality Settings</h3>
+                <div class="uploaded-count">
+                    <span id="imageCount">0</span> images selected
+                </div>
+            </div>
+
+            <!-- Quick Presets Section -->
+            <div class="presets-section">
+                <h4><i class="fas fa-magic"></i> Smart Optimization Presets</h4>
+                <div class="presets-grid">
+                    <button class="preset-btn" data-preset="web">
+                        <i class="fas fa-globe"></i>
+                        <span class="preset-title">Web Images</span>
+                        <span class="preset-desc">Optimized for websites</span>
+                    </button>
+                    <button class="preset-btn" data-preset="social">
+                        <i class="fas fa-share-alt"></i>
+                        <span class="preset-title">Social Media</span>
+                        <span class="preset-desc">Perfect for Instagram, Facebook</span>
+                    </button>
+                    <button class="preset-btn" data-preset="email">
+                        <i class="fas fa-envelope"></i>
+                        <span class="preset-title">Email Friendly</span>
+                        <span class="preset-desc">Small size for attachments</span>
+                    </button>
+                    <button class="preset-btn" data-preset="print">
+                        <i class="fas fa-print"></i>
+                        <span class="preset-title">Print Quality</span>
+                        <span class="preset-desc">High quality for printing</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Smart Recommendations -->
+            <div class="recommendations-section" id="recommendationsSection" style="display: none;">
+                <div class="recommendation-card">
+                    <i class="fas fa-lightbulb recommendation-icon"></i>
+                    <div class="recommendation-content">
+                        <h4>Smart Recommendation</h4>
+                        <p id="recommendationText">Based on your images, we recommend...</p>
+                        <button class="btn btn-outline btn-small" id="applyRecommendation">
+                            <i class="fas fa-check"></i> Apply Recommendation
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-grid">
+                <!-- Quality Control -->
+                <div class="control-group">
+                    <label for="qualityRange">
+                        <i class="fas fa-adjust"></i>
+                        Image Quality
+                    </label>
+                    <div class="range-container">
+                        <input type="range" id="qualityRange" min="10" max="100" value="80">
+                        <span class="range-value" id="qualityValue">80%</span>
+                    </div>
+                </div>
+
+                <!-- Target Size Control -->
+                <div class="control-group">
+                    <label for="targetSize">
+                        <i class="fas fa-weight"></i>
+                        Target Size (KB)
+                    </label>
+                    <div class="range-container">
+                        <input type="number" id="targetSize" min="1" max="10000" placeholder="e.g., 150">
+                        <span class="size-info">Leave empty for quality-based compression</span>
+                    </div>
+                </div>
+
+                <!-- Format Selection -->
+                <div class="control-group">
+                    <label for="formatSelect">
+                        <i class="fas fa-file-image"></i>
+                        Output Format
+                    </label>
+                    <select id="formatSelect">
+                        <option value="original">Keep Original</option>
+                        <option value="jpeg">JPEG</option>
+                        <option value="png">PNG</option>
+                        <option value="webp">WebP</option>
+                    </select>
+                </div>
+
+                <!-- Resize Options -->
+                <div class="control-group">
+                    <label for="resizeOption">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                        Resize Options
+                    </label>
+                    <select id="resizeOption">
+                        <option value="none">No Resize</option>
+                        <option value="percentage">By Percentage</option>
+                        <option value="dimensions">By Dimensions</option>
+                    </select>
+                    
+                    <div class="resize-inputs" id="resizeInputs" style="display: none;">
+                        <div class="resize-percentage" id="resizePercentage" style="display: none;">
+                            <input type="number" id="resizePercent" min="1" max="200" value="100" placeholder="%">
+                        </div>
+                        <div class="resize-dimensions" id="resizeDimensions" style="display: none;">
+                            <input type="number" id="resizeWidth" placeholder="Width" min="1">
+                            <input type="number" id="resizeHeight" placeholder="Height" min="1">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="maintainRatio" checked>
+                                <span>Maintain Aspect Ratio</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="previewBtn">
+                    <i class="fas fa-eye"></i>
+                    Preview Changes
+                </button>
+                <button class="btn btn-primary" id="processBtn">
+                    <i class="fas fa-cog"></i>
+                    Process All Images
+                </button>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="preview-section" id="previewSection" style="display: none;">
+            <div class="preview-header">
+                <h3><i class="fas fa-images"></i> Image Gallery</h3>
+                <div class="preview-controls">
+                    <div class="view-toggle">
+                        <button class="btn btn-outline btn-small" id="gridViewBtn" onclick="imageManager.setViewMode('grid')">
+                            <i class="fas fa-th"></i> Grid
+                        </button>
+                        <button class="btn btn-outline btn-small" id="listViewBtn" onclick="imageManager.setViewMode('list')">
+                            <i class="fas fa-list"></i> List
+                        </button>
+                    </div>
+                    <div class="selection-controls">
+                        <button class="btn btn-outline btn-small" id="selectAllBtn">
+                            <i class="fas fa-check-square"></i>
+                            Select All
+                        </button>
+                        <button class="btn btn-outline btn-small" id="deselectAllBtn">
+                            <i class="fas fa-square"></i>
+                            Deselect All
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Statistics -->
+            <div class="image-stats">
+                <div class="stat-card">
+                    <i class="fas fa-images"></i>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalImages">0</span>
+                        <span class="stat-label">Total Images</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-weight-hanging"></i>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalSize">0 MB</span>
+                        <span class="stat-label">Total Size</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-compress-arrows-alt"></i>
+                    <div class="stat-info">
+                        <span class="stat-value" id="estimatedSavings">0%</span>
+                        <span class="stat-label">Est. Savings</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-download"></i>
+                    <div class="stat-info">
+                        <span class="stat-value" id="estimatedFinalSize">0 MB</span>
+                        <span class="stat-label">Final Size</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-container">
+                <div class="preview-grid" id="previewGrid">
+                    <!-- Image previews will be dynamically generated here -->
+                </div>
+            </div>
+
+            <div class="selected-info" id="selectedInfo">
+                <i class="fas fa-check-circle"></i>
+                <span id="selectedCount">0</span> images selected for processing
+            </div>
+        </section>
+
+        <!-- Processing Section -->
+        <section class="processing-section" id="processingSection" style="display: none;">
+            <div class="processing-header">
+                <h3><i class="fas fa-spinner fa-spin"></i> Processing Images</h3>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+            <div class="processing-details" id="processingDetails">
+                Processing <span id="currentImageName">image</span>...
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h3><i class="fas fa-check-circle"></i> Processing Complete</h3>
+            </div>
+            
+            <div class="results-stats">
+                <div class="stat-item">
+                    <i class="fas fa-images"></i>
+                    <span class="stat-number" id="processedCount">0</span>
+                    <span class="stat-label">Images Processed</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-compress-arrows-alt"></i>
+                    <span class="stat-number" id="compressionRatio">0%</span>
+                    <span class="stat-label">Size Reduction</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-download"></i>
+                    <span class="stat-number" id="finalSize">0 MB</span>
+                    <span class="stat-label">Final Size</span>
+                </div>
+            </div>
+
+            <div class="download-actions">
+                <button class="btn btn-success btn-large" id="downloadZipBtn">
+                    <i class="fas fa-file-archive"></i>
+                    Download ZIP File
+                </button>
+                <button class="btn btn-secondary" id="startOverBtn">
+                    <i class="fas fa-redo"></i>
+                    Process More Images
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>STUDY CARE & COMPUTER CLASSES</h3>
+                    <p>Empowering digital education and professional solutions</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Our Tools</h4>
+                        <ul>
+                            <li>Image Compressor</li>
+                            <li>Batch Optimizer</li>
+                            <li>Format Converter</li>
+                            <li>Smart Presets</li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Features</h4>
+                        <ul>
+                            <li>Client-side Processing</li>
+                            <li>Privacy Protected</li>
+                            <li>100% Free</li>
+                            <li>No Registration</li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul>
+                            <li>User Guide</li>
+                            <li>Best Practices</li>
+                            <li>FAQ</li>
+                            <li>Contact Us</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 STUDY CARE & COMPUTER CLASSES. All rights reserved. | Privacy-first image processing - no data leaves your device.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading images...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+    <script src="script.js" defer></script>
+    
+    <!-- Performance and Analytics -->
+    <script>
+        // Performance monitoring
+        window.addEventListener('load', function() {
+            if ('performance' in window) {
+                const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+                console.log('Page load time:', loadTime + 'ms');
+            }
+        });
+        
+        // Service Worker for caching (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Register service worker for better performance
+                // navigator.serviceWorker.register('/sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
